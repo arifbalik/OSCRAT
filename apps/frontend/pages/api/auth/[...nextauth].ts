@@ -12,7 +12,7 @@ import {
 import { PrismaAdapter } from '@next-auth/prisma-adapter';
 import { Role } from '@oscrat/model';
 import { getLinkedAccount } from 'models/account';
-import { addTeamMember, getTeamDetail } from 'models/team';
+import { addTeamMember, getTeamDetail, getTeamMember } from 'models/team';
 import { createUser, getUser } from 'models/user';
 import { ensureAwarenessTrainingTask } from 'models/task';
 import NextAuth, { Account, NextAuthOptions, Profile, User } from 'next-auth';
@@ -21,8 +21,8 @@ import CredentialsProvider from 'next-auth/providers/credentials';
 import EmailProvider from 'next-auth/providers/email';
 import GitHubProvider from 'next-auth/providers/github';
 import GoogleProvider from 'next-auth/providers/google';
-import { isAuthProviderEnabled } from '@/lib/auth';
-import type { Provider } from 'next-auth/providers';
+import { isAuthProviderEnabled, isOidcConfigured } from '@/lib/auth';
+import type { OAuthConfig, Provider } from 'next-auth/providers';
 import type { NextApiRequest } from 'next';
 import { validateRecaptcha } from '@/lib/recaptcha';
 import rateLimit from '@/lib/rate-limit';
@@ -126,6 +126,48 @@ if (isAuthProviderEnabled('saml')) {
   );
 }
 
+if (isOidcConfigured()) {
+  type OidcRawProfile = {
+    sub: string;
+    name?: string;
+    preferred_username?: string;
+    email?: string;
+    email_verified?: boolean;
+    picture?: string;
+    groups?: string[];
+    roles?: string[];
+  };
+
+  const oidcProvider: OAuthConfig<OidcRawProfile> = {
+    id: 'oidc',
+    name: env.oidc.displayName,
+    type: 'oauth',
+    wellKnown: `${env.oidc.issuer.replace(/\/$/, '')}/.well-known/openid-configuration`,
+    authorization: { params: { scope: env.oidc.scopes } },
+    idToken: true,
+    checks: ['pkce', 'state'],
+    clientId: env.oidc.clientId,
+    ...(env.oidc.clientSecret
+      ? { clientSecret: env.oidc.clientSecret }
+      : { client: { token_endpoint_auth_method: 'none' } }),
+    profile(profile) {
+      const displayName =
+        profile.name ||
+        profile.preferred_username ||
+        profile.email ||
+        profile.sub;
+      return {
+        id: profile.sub,
+        name: displayName,
+        email: profile.email,
+        image: profile.picture ?? null,
+      };
+    },
+  };
+
+  providers.push(oidcProvider);
+}
+
 if (isAuthProviderEnabled('email')) {
   providers.push(
     EmailProvider({
@@ -216,19 +258,27 @@ export const authOptions: NextAuthOptions = {
           return '/auth/login?error=email-unverified';
         }
 
-        const [firstName, lastName] = user.name?.split(' ') || ['', ''];
+        const rawName = (user.name || user.email.split('@')[0] || 'User').trim();
+        const nameParts = rawName.split(/\s+/);
+        const firstName = nameParts[0] || '';
+        const lastName = nameParts.slice(1).join(' ');
 
         const newUser = await createUser({
-          name: `${user.name}`,
-          firstName: firstName,
-          lastName: lastName,
+          name: rawName,
+          firstName,
+          lastName,
           email: user.email.toLowerCase().trim(),
+          emailVerified: account.provider === 'oidc' ? new Date() : null,
         });
 
         await linkAccount(newUser, account);
 
         if (account.provider === 'boxyhq-saml' && profile) {
           await linkToTeam(profile, newUser.id, newUser.name);
+        }
+
+        if (account.provider === 'oidc') {
+          await syncOidcTeamMembership(profile, newUser.id, newUser.name);
         }
 
         return true;
@@ -240,6 +290,29 @@ export const authOptions: NextAuthOptions = {
       });
 
       if (linkedAccount && linkedAccount.userId === existingUser.id) {
+        if (account.provider === 'oidc') {
+          await syncOidcTeamMembership(
+            profile,
+            existingUser.id,
+            existingUser.name
+          );
+        }
+        return true;
+      }
+
+      if (account.provider === 'oidc' && env.oidc.autoLinkEmail) {
+        if (
+          profile &&
+          (profile as { email_verified?: boolean }).email_verified === false
+        ) {
+          return '/auth/login?error=email-unverified';
+        }
+        await linkAccount(existingUser, account);
+        await syncOidcTeamMembership(
+          profile,
+          existingUser.id,
+          existingUser.name
+        );
         return true;
       }
 
@@ -336,6 +409,59 @@ const linkToTeam = async (
     (err) =>
       console.error(
         '[Awareness] Failed to create training task on SAML link:',
+        err
+      )
+  );
+};
+
+const syncOidcTeamMembership = async (
+  profile: Profile | undefined,
+  userId: string,
+  userName?: string | null
+) => {
+  if (!env.oidc.defaultTeamSlug) {
+    return;
+  }
+
+  const team = await getTeamDetail({
+    slug: env.oidc.defaultTeamSlug,
+  });
+
+  if (!team) {
+    console.warn(
+      `[auth] OIDC default team "${env.oidc.defaultTeamSlug}" not found; skipping auto-membership.`
+    );
+    return;
+  }
+
+  const existingMember = await getTeamMember(userId, team.slug);
+  if (existingMember) {
+    return;
+  }
+
+  const rawGroups = [
+    ...(profile?.groups || []),
+    ...(profile?.roles || []),
+  ].map((g) => g.toLowerCase());
+
+  const grantsAdmin = env.oidc.adminGroups.some((ag) =>
+    rawGroups.includes(ag.toLowerCase())
+  );
+  const userRole: Role = grantsAdmin
+    ? Role.ADMIN
+    : team.defaultRole || Role.MEMBER;
+
+  const auditInfo = {
+    user: { id: userId, name: userName },
+    team: { id: team.id, name: team.name },
+  };
+
+  await addTeamMember(team.id, userId, userRole, auditInfo);
+
+  ensureAwarenessTrainingTask(team.id, userId, userName || '', auditInfo).catch(
+    (err) =>
+      console.error(
+        '[Awareness] Failed to create training task on OIDC link:',
         err
       )
   );

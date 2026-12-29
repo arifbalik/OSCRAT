@@ -97,6 +97,7 @@ export type AUTH_PROVIDER =
   | 'github'
   | 'google'
   | 'saml'
+  | 'oidc'
   | 'email'
   | 'credentials';
 

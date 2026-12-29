@@ -38,6 +38,7 @@ const Login: NextPageWithLayout<
 > = ({
   csrfToken,
   authProviders,
+  oidcDisplayName,
   recaptchaSiteKey,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) => {
   const router = useRouter();
@@ -137,6 +138,29 @@ const Login: NextPageWithLayout<
         <Alert status={message.status}>{t(message.text)}</Alert>
       )}
       <div className="rounded border p-6">
+        {authProviders?.oidc && (
+          <div className="space-y-3">
+            <Button
+              type="button"
+              variant="primary"
+              text={t('continue-with-sso', {
+                provider: oidcDisplayName || 'SSO',
+                defaultValue: `Sign in with ${oidcDisplayName || 'SSO'}`,
+              })}
+              fullWidth
+              onClick={() => {
+                signIn('oidc', { callbackUrl: redirectUrl });
+              }}
+            />
+          </div>
+        )}
+
+        {authProviders?.oidc && authProviders?.credentials && (
+          <div className="divider text-xs uppercase text-content-secondary">
+            {t('or', { defaultValue: 'or' })}
+          </div>
+        )}
+
         {authProviders?.credentials && (
           <form onSubmit={formik.handleSubmit}>
             <div className="space-y-3">
@@ -285,6 +309,7 @@ export const getServerSideProps = async (
       ...(locale ? await serverSideTranslations(locale, ['common']) : {}),
       csrfToken: (await getCsrfToken(context)) || null,
       authProviders: authProviderEnabled(),
+      oidcDisplayName: env.oidc.displayName,
       recaptchaSiteKey: env.recaptcha.siteKey,
     },
   };

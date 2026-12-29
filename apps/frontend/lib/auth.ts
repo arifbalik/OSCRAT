@@ -21,12 +21,20 @@ export function isAuthProviderEnabled(provider: AUTH_PROVIDER) {
   return getAuthProviders().includes(provider);
 }
 
+export function isOidcConfigured() {
+  return (
+    (isAuthProviderEnabled('oidc') || env.oidc.enabled) &&
+    Boolean(env.oidc.issuer && env.oidc.clientId)
+  );
+}
+
 export function authProviderEnabled() {
   return {
     github: isAuthProviderEnabled('github'),
     google: isAuthProviderEnabled('google'),
     email: isAuthProviderEnabled('email'),
     saml: isAuthProviderEnabled('saml'),
+    oidc: isOidcConfigured(),
     credentials: isAuthProviderEnabled('credentials'),
   };
 }

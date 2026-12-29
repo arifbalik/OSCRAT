@@ -35,6 +35,7 @@
   "change-password": "Change Password",
   "already-have-an-account": "Already have an account?",
   "continue-with-saml-sso": "Continue with SAML SSO",
+  "continue-with-sso": "Sign in with {{provider}}",
   "send-magic-link": "Send Magic Link",
   "your-name": "Your name",
   "your-first-name": "Your first name",

@@ -84,6 +84,22 @@ const env = {
     clientSecret: `${process.env.GOOGLE_CLIENT_SECRET}`,
   },
 
+  // Generic OpenID Connect (Authelia, Keycloak, etc.)
+  oidc: {
+    enabled: process.env.OIDC_ENABLED === 'true',
+    issuer: process.env.OIDC_ISSUER?.trim() || '',
+    clientId: process.env.OIDC_CLIENT_ID?.trim() || '',
+    clientSecret: process.env.OIDC_CLIENT_SECRET?.trim() || '',
+    displayName: process.env.OIDC_DISPLAY_NAME?.trim() || 'SSO',
+    scopes: process.env.OIDC_SCOPES?.trim() || 'openid profile email groups',
+    autoLinkEmail: process.env.OIDC_AUTO_LINK_EMAIL === 'true',
+    defaultTeamSlug: process.env.OIDC_DEFAULT_TEAM_SLUG?.trim() || '',
+    adminGroups: (process.env.OIDC_ADMIN_GROUPS || 'admins')
+      .split(',')
+      .map((g) => g.trim())
+      .filter(Boolean),
+  },
+
   groupPrefix: process.env.GROUP_PREFIX,
 
   // Users will need to confirm their email before accessing the app feature

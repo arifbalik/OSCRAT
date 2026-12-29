@@ -13,11 +13,15 @@ const ALLOWED_EXTENSIONS: Record<string, string[]> = {
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   ],
   txt: ['text/plain'],
+  md: ['text/markdown', 'text/plain'],
   csv: ['text/csv'],
 
   // Data formats
   json: ['application/json'],
   xml: ['application/xml', 'text/xml'],
+  spdx: ['text/plain', 'application/octet-stream'],
+  pem: ['application/x-pem-file', 'text/plain'],
+  sig: ['application/octet-stream', 'text/plain'],
   yml: ['text/yaml', 'application/x-yaml'],
   yaml: ['text/yaml', 'application/x-yaml'],
 
