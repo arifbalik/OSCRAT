@@ -17,18 +17,33 @@ export default function handler(
   return withTeamAuth(['team', 'read'])(handleGET)(req, res);
 }
 
+const ALLOWED_TEMPLATE_LOCALES = new Set(['en', 'tr']);
+
 const handleGET = async (
   req: AuthenticatedTeamRequest,
   res: NextApiResponse
 ) => {
-  const { namespace } = req.query as { namespace: string };
+  const { namespace, locale } = req.query as {
+    namespace: string;
+    locale?: string;
+  };
 
   const templateFile = COMPLIANCE_TEMPLATE_FILES[namespace];
   if (!templateFile) {
     throw new ApiError(400, 'Invalid namespace');
   }
 
-  const filePath = path.join(process.cwd(), 'locales', 'en', templateFile);
+  const targetLocale = locale ?? 'en';
+  if (!ALLOWED_TEMPLATE_LOCALES.has(targetLocale)) {
+    throw new ApiError(400, 'Invalid locale');
+  }
+
+  const filePath = path.join(
+    process.cwd(),
+    'locales',
+    targetLocale,
+    templateFile
+  );
   if (!fs.existsSync(filePath)) {
     throw new ApiError(404, 'Template not found');
   }

@@ -1,0 +1,23 @@
+{
+  "Technical Documentation Checklist": "Teknik Dokümantasyon Kontrol Listesi",
+  "tech-doc.name": "Teknik Dokümantasyon Kontrol Listesi",
+  "tech-doc.section-1.name": "Genel Ürün Açıklaması",
+  "tech-doc.section-2.name": "Tasarım ve Geliştirme Bilgileri",
+  "tech-doc.section-3.name": "Uygunluk Değerlendirmesi ve Test",
+  "tech-doc.section-4.name": "Kullanıcıya Yönelik Bilgiler ve Talimatlar (Ek II)",
+  "tech-doc.TD-1.requirement": "Dijital öğeler içeren ürünün, amaçlanan kullanımı ve Siber Dayanıklılık Yasası (CRA) ile uyumu etkileyen yazılım sürümleri dâhil olmak üzere genel bir açıklaması",
+  "tech-doc.TD-2.requirement": "Ürünün dış özelliklerini, işaretlemelerini ve iç yerleşimini gösteren fotoğraflar veya çizimler",
+  "tech-doc.TD-3.requirement": "Ürünün tasarımı, geliştirilmesi, üretimi ve güvenlik açığı yönetimi süreçlerine ilişkin bilgiler",
+  "tech-doc.TD-4.requirement": "Ek I'de yer alan ve ürün için geçerli olan temel siber güvenlik gereklilikleri ile bunların nasıl karşılandığına dair açıklama",
+  "tech-doc.TD-5.requirement": "Ürünün tasarım, geliştirme, üretim ve amaçlanan kullanım süreçlerinin temel aldığı siber güvenlik risk değerlendirmesinin açıklaması",
+  "tech-doc.TD-6.requirement": "Bir SBOM (Yazılım Malzeme Listesi) dâhil olmak üzere ürünün donanım, yazılım ve bellenim bileşenleri ile bunların bağımlılıklarına ilişkin bilgiler",
+  "tech-doc.TD-7.requirement": "AB Uygunluk Beyanının bir kopyası veya bu beyanın bulunduğu internet adresine atıf",
+  "tech-doc.TD-8.requirement": "Uygulanan uygunluk değerlendirmesi prosedürünün açıklaması ve Madde 32(3) kapsamındaki prosedür uygulandığında AB tip inceleme belgesine atıf",
+  "tech-doc.TD-9.requirement": "Üretici tarafından veya üretici adına gerçekleştirilen uygunluk değerlendirmesi testlerinin sonuçları",
+  "tech-doc.TD-10.requirement": "Tamamen veya kısmen uygulanan uyumlaştırılmış standartların veya ortak şartnamelerin listesi ve bu uyumlaştırılmış standartların veya ortak şartnamelerin uygulanmadığı durumlarda temel gereklilikleri karşılamak üzere benimsenen çözümlerin açıklamaları",
+  "tech-doc.TD-11.requirement": "İç üretim kontrolü (Modül A) sırasında üretici tarafından veya üretici adına yürütülen testlere ilişkin raporlar",
+  "tech-doc.TD-12.requirement": "Üreticinin adı, tescilli ticari unvanı veya tescilli ticari markası ve iletişim adresi",
+  "tech-doc.TD-13.requirement": "Dijital öğeler içeren ürünün kurulum, işletim ve kullanımına yönelik kolayca anlaşılır talimatlar",
+  "tech-doc.TD-14.requirement": "Bir internet adresi dâhil olmak üzere üreticiye ulaşılabilecek iletişim noktası",
+  "tech-doc.TD-15.requirement": "En azından bitiş tarihini içerecek şekilde ürünün destek süresine ilişkin bilgiler"
+}

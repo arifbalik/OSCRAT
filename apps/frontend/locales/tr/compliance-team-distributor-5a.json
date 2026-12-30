@@ -1,0 +1,17 @@
+{
+  "common.yes": "Evet",
+  "common.no": "Hayır",
+  "area-1.name": "Prosedür uyumu",
+  "area-1.DO1.requirement": "Ürün Uygunluk Güvencesi Prosedürleri",
+  "area-1.DO1.hint": "Dağıtıcılar, ürünlerin piyasaya sürülmeden önce Siber Dayanıklılık Yasası (CRA) düzenlemelerine uygun olmasını sağlamak için açık prosedürlere sahip olmalıdır. Bu prosedürler şunları içermelidir: uygun olmayan ürünlerin sorun giderilene kadar dağıtımının önlenmesi; uygunsuzluktan şüphelenildiğinde düzeltici önlemlerin (piyasadan çekme/geri çağırma) alınması; önemli siber güvenlik riskleri ve alınan düzeltici önlemler hakkında üreticiye ve piyasa gözetimi ve denetimi kurumlarına derhâl bildirimde bulunulması; talep edilen dokümantasyonu anlaşılır bir dilde ve basılı veya elektronik ortamda sunarak yetkili makamlarla tam iş birliği yapılması.",
+  "area-1.DO1.questions.Q1.text": "Mevzuata uygunluk sağlanıncaya kadar uygun olmayan ürünlerin dağıtımını önlemeye yönelik bir prosedür var mı?",
+  "area-1.DO1.questions.Q2.text": "Mevcut bilgiler ürünün veya üreticinin prosedürlerinin Yönetmeliğe uygun olmadığını gösterdiğinde, dağıtıcının ürünü piyasadan çekme gibi düzeltici önlemler almaya yönelik bir prosedürü var mı?",
+  "area-1.DO1.questions.Q3.text": "Uygunsuzluk ve alınan düzeltici önlemler dâhil olmak üzere önemli siber güvenlik riskleri hakkında piyasa gözetimi ve denetimi kurumlarına bildirimde bulunmaya yönelik bir prosedür var mı?",
+  "area-1.DO1.questions.Q4.text": "Dağıtıcı, bir Piyasa Gözetimi ve Denetimi Kurumundan gelen gerekçeli bir talep üzerine, ürünün Ek I'de yer alan siber güvenlik gerekliliklerine uygunluğunu kanıtlayan tüm gerekli bilgi ve belgeleri sağlayabiliyor mu?",
+  "area-1.DO2.requirement": "Bilgilendirme prosedürleri",
+  "area-1.DO2.hint": "Dağıtıcılar şu konularda açık prosedürlere sahip olmalıdır: dijital öğeler içeren bir ürünün önemli siber güvenlik riskleri taşıması veya bir güvenlik açığı tespit edilmesi hâlinde üreticiyi ve piyasa gözetimi ve denetimi kurumlarını derhâl bilgilendirmek; üreticinin faaliyetlerini durdurması ve mevzuattan doğan yükümlülüklerini yerine getirememesi durumunda piyasa gözetimi ve denetimi kurumlarına derhâl bildirimde bulunmak; ve üreticinin düzenleyici sorumluluklarını yerine getirememesi hâlinde kullanıcıları mümkün olan ölçüde bilgilendirmek.",
+  "area-1.DO2.questions.Q1.text": "Dijital öğeler içeren bir ürünün önemli siber güvenlik riskleri taşıdığının tespit edilmesi hâlinde, dağıtıcının üreticiyi ve piyasa gözetimi ve denetimi kurumlarını bilgilendirmeye yönelik bir prosedürü var mı?",
+  "area-1.DO2.questions.Q2.text": "Dağıtıcının, dijital öğeler içeren bir üründe bir güvenlik açığından haberdar olduğunda üreticiyi derhâl bilgilendirmeye yönelik bir prosedürü var mı?",
+  "area-1.DO2.questions.Q3.text": "Dağıtıcının, dijital öğeler içeren bir ürünün üreticisinin faaliyetlerini durdurduğunu ve mevzuat gerekliliklerini yerine getiremediğini öğrendiğinde piyasa gözetimi ve denetimi kurumlarını bilgilendirmeye yönelik bir prosedürü var mı?",
+  "area-1.DO2.questions.Q4.text": "Dağıtıcının, dijital öğeler içeren bir ürünün üreticisinin faaliyetlerini durdurması ve düzenleyici sorumluluklarını yerine getirememesi durumunda kullanıcıları bilgilendirmeye yönelik prosedürleri var mı?"
+}

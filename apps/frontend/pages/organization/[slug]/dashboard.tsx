@@ -15,7 +15,10 @@ import {
 import { useComplianceData } from '@/hooks/useComplianceData';
 import { useTeamContext } from '@/context/TeamContext';
 import { ComplianceState } from '@/types/compliance';
-import { getComplianceNamespace } from '@/lib/compliance/translations';
+import {
+  getComplianceNamespace,
+  TECH_DOC_CHECKLIST_NAMESPACE,
+} from '@/lib/compliance/translations';
 import { getRoleForTeam } from '@/lib/compliance/utils';
 import { FaDownload, FaPlayCircle } from 'react-icons/fa';
 import { OscratAssessmentType } from '@oscrat/model';
@@ -42,7 +45,11 @@ const TeamDashboard = () => {
     return getComplianceNamespace(getRoleForTeam(team.orgRoles[0]), 'team');
   }, [team.orgRoles]);
 
-  const { t, ready } = useTranslation(['common', complianceNamespace]);
+  const { t, ready } = useTranslation([
+    'common',
+    complianceNamespace,
+    TECH_DOC_CHECKLIST_NAMESPACE,
+  ]);
 
   // Check localStorage for completed CRA form data (before product creation)
   const [completedCraForm, setCompletedCraForm] = useState<FormState | null>(
@@ -140,7 +147,8 @@ const TeamDashboard = () => {
         undefined,
         pdfTranslations,
         (key: string) => t(key, { ns: complianceNamespace }),
-        false
+        false,
+        (key: string) => t(key, { ns: TECH_DOC_CHECKLIST_NAMESPACE })
       );
     } catch (error) {
       toast.error(

@@ -3,7 +3,10 @@ import { useTranslation } from 'next-i18next';
 import { Chart as ChartJS, ArcElement, Tooltip, Legend } from 'chart.js';
 import { Pie } from 'react-chartjs-2';
 import { ComplianceArea, ComplianceState } from '@/types/compliance';
-import { ComplianceNamespace } from '@/lib/compliance/translations';
+import {
+  ComplianceNamespace,
+  TECH_DOC_CHECKLIST_NAMESPACE,
+} from '@/lib/compliance/translations';
 import {
   CONFORMITY_STATUS,
   CONFORMITY_STATUS_ORDER,
@@ -101,7 +104,11 @@ const ComplianceCharts: React.FC<ComplianceChartsProps> = ({
   complianceNamespace,
   tasks,
 }) => {
-  const { t, ready } = useTranslation(['common', complianceNamespace]);
+  const { t, ready } = useTranslation([
+    'common',
+    complianceNamespace,
+    TECH_DOC_CHECKLIST_NAMESPACE,
+  ]);
 
   const requirementsStatus = useMemo(
     () =>

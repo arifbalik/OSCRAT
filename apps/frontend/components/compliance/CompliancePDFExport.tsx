@@ -255,6 +255,7 @@ interface CompliancePDFDocumentProps {
   productName?: string;
   translations: PDFTranslations;
   translateComplianceFn: (key: string) => string;
+  translateChecklistFn?: (key: string) => string;
 }
 
 const CompliancePDFDocument: React.FC<CompliancePDFDocumentProps> = ({
@@ -264,12 +265,20 @@ const CompliancePDFDocument: React.FC<CompliancePDFDocumentProps> = ({
   productName,
   translations: t,
   translateComplianceFn: tc,
+  translateChecklistFn,
 }) => {
   const allRequirements = complianceData.flatMap((area) => {
     const translate =
       area.areaType === 'checklist'
-        ? (key: string) =>
-            (checklistTranslations as Record<string, string>)[key] ?? key
+        ? (key: string) => {
+            if (translateChecklistFn) {
+              const translated = translateChecklistFn(key);
+              if (translated && translated !== key) return translated;
+            }
+            return (
+              (checklistTranslations as Record<string, string>)[key] ?? key
+            );
+          }
         : tc;
     return area.content.map((req) => {
       const assessment = state.assessments.find(
@@ -611,7 +620,8 @@ export const exportComplianceToPDF = async (
   productName: string | undefined,
   translations: PDFTranslations,
   translateComplianceFn: (key: string) => string,
-  returnBlob: boolean = false
+  returnBlob: boolean = false,
+  translateChecklistFn?: (key: string) => string
 ): Promise<Blob | void> => {
   const blob = await pdf(
     <CompliancePDFDocument
@@ -622,6 +632,7 @@ export const exportComplianceToPDF = async (
       productName={productName}
       translations={translations}
       translateComplianceFn={translateComplianceFn}
+      translateChecklistFn={translateChecklistFn}
     />
   ).toBlob();
 

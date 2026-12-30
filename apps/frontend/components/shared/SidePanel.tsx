@@ -13,6 +13,7 @@ import {
 } from '@heroicons/react/24/outline';
 import app from '@/lib/app';
 import TeamDropdown from './TeamDropdown';
+import LanguageSwitcher from './LanguageSwitcher';
 import { useSession } from 'next-auth/react';
 
 interface SidePanelProps {
@@ -170,6 +171,11 @@ const SidePanel: React.FC<SidePanelProps> = ({ className = '' }) => {
 
         {/* Spacer to push Account Settings to bottom when no team content */}
         {!slug && <div className="flex-1"></div>}
+
+        {/* Language selector */}
+        <div className="mb-3 px-3">
+          <LanguageSwitcher />
+        </div>
 
         {/* Account - Always show at bottom */}
         <AccountSettings />

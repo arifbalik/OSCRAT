@@ -1,0 +1,17 @@
+{
+  "area-1.IO1.hint": "Elinizdeki bilgilere dayanarak dijital öğeler içeren bir ürünün veya üretici tarafından uygulanan süreçlerin Ek I'de belirtilen temel siber güvenlik gerekliliklerine uymadığını düşünüyorsanız veya buna inanmak için haklı nedeniniz varsa, ürün ve üreticinin süreçleri bu Yönetmeliğe uygun hâle getirilinceye kadar ürünü piyasaya arz etmemelisiniz.",
+  "area-1.IO1.questions.Q1.text": "Yönetmeliğe uygunluk sağlanıncaya kadar uygun olmayan ürünlerin piyasaya arz edilmesini önlemeye yönelik bir prosedür mevcut mu?",
+  "area-1.IO1.questions.Q2.text": "İthalatçının, uygun olmayan ve dijital öğeler içeren bir ürünü uygun hâle getirmek ya da gerektiğinde ürünü piyasadan çekmek veya geri çağırmak üzere derhâl düzeltici önlemler almaya yönelik bir prosedürü var mı?",
+  "area-1.IO1.requirement": "Ürün Uygunluk Güvencesi Prosedürleri",
+  "area-1.IO2.hint": "Dijital öğeler içeren ürünlerin ithalatçıları, siber güvenlik riskleri veya mevzuata uygunsuzluk tespit edildiğinde ilgili tarafları bilgilendirmek için açık prosedürlere sahip olmalıdır. Özellikle: ...",
+  "area-1.IO2.questions.Q1.text": "Dijital öğeler içeren bir ürünün önemli riskler taşıdığının tespit edilmesi hâlinde, ithalatçının üreticiyi ve piyasa gözetimi ve denetimi kurumlarını bilgilendirmeye yönelik bir prosedürü var mı?",
+  "area-1.IO2.questions.Q2.text": "İthalatçının, dijital öğeler içeren bir ürünün teknik olmayan faktörler nedeniyle risk oluşturabileceğine inandığında piyasa gözetimi ve denetimi kurumlarını bilgilendirmeye yönelik bir prosedürü var mı?",
+  "area-1.IO2.questions.Q3.text": "Kuruluşun, dijital öğeler içeren bir üründe bir güvenlik açığından haberdar olduğunda üreticiyi derhâl bilgilendirmeye yönelik bir prosedürü var mı?",
+  "area-1.IO2.questions.Q4.text": "Ürün önemli bir siber güvenlik riski taşıyorsa, ithalatçının ürünün piyasaya arz edildiği Üye Devletlerin piyasa gözetimi ve denetimi kurumlarına bildirimde bulunmaya yönelik bir prosedürü var mı?",
+  "area-1.IO2.questions.Q5.text": "İthalatçının, dijital öğeler içeren bir ürünün üreticisinin faaliyetlerini durdurduğunu ve mevzuat gerekliliklerine uyamadığını öğrendiğinde piyasa gözetimi ve denetimi kurumlarını bilgilendirmeye yönelik bir prosedürü var mı?",
+  "area-1.IO2.questions.Q6.text": "İthalatçının, dijital öğeler içeren bir ürünün üreticisinin faaliyetlerini durdurması ve Yönetmelik kapsamındaki yükümlülüklerini yerine getirememesi durumunda kullanıcıları bilgilendirmeye yönelik prosedürleri var mı?",
+  "area-1.IO2.requirement": "Bilgilendirme prosedürleri",
+  "area-1.name": "Prosedür uyumu",
+  "common.no": "Hayır",
+  "common.yes": "Evet"
+}

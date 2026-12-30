@@ -31,9 +31,13 @@ export type TranslationNamespaceKey =
   | 'team-authorized-representative'
   | 'version-authorized-representative';
 
-// EU official languages (English included - can be customized per organization)
+// Built-in compliance assessment locales shipped with OSCRAT
+export const BUILTIN_COMPLIANCE_LANGUAGES = new Set<string>(['en', 'tr']);
+
+// EU official languages plus Turkish (built-in locales can also be customized per organization)
 export const SUPPORTED_LANGUAGES = [
   { code: 'en', label: 'English' },
+  { code: 'tr', label: 'Turkish' },
   { code: 'de', label: 'German' },
   { code: 'fr', label: 'French' },
   { code: 'es', label: 'Spanish' },

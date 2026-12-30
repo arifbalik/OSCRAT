@@ -6,6 +6,7 @@ import { useTeamData } from '@/hooks/useTeamData';
 import { Button } from '@/components/shared';
 import ConfirmationModal from '@/components/oscrat/versions/versionDetails/tabs/allTabs/repository/confirmationModal';
 import {
+  BUILTIN_COMPLIANCE_LANGUAGES,
   SUPPORTED_LANGUAGES,
   getTranslationNamespaceKey,
   buildTranslationDataKey,
@@ -40,11 +41,10 @@ interface Props {
 }
 
 /**
- * Build available language options from uploaded translations.
+ * Build available language options from built-in locales and uploaded translations.
  *
- * English is always available because we have built-in default translations.
- * Teams can upload custom English translations to override the defaults, which
- * is why English can also be marked as "custom" when uploaded.
+ * Built-in locales (e.g. English, Turkish) are always available and can also be
+ * overridden with custom organization translations.
  */
 function buildLanguageOptions(
   dataList: Array<{ dataKey: string }> | undefined,
@@ -57,19 +57,21 @@ function buildLanguageOptions(
       .map((d) => d.dataKey.slice(prefix.length)) ?? []
   );
 
-  const hasCustomEnglish = uploadedLanguages.has('en');
-
-  // English is always first and always available (default or custom)
-  const englishOption: LanguageOption = {
-    code: 'en',
-    label: hasCustomEnglish ? 'English (Custom)' : 'English (Default)',
-    available: true,
-    hasCustomTranslation: hasCustomEnglish,
-  };
+  const builtinOptions: LanguageOption[] = SUPPORTED_LANGUAGES.filter((lang) =>
+    BUILTIN_COMPLIANCE_LANGUAGES.has(lang.code)
+  ).map((lang) => {
+    const hasCustom = uploadedLanguages.has(lang.code);
+    return {
+      code: lang.code,
+      label: hasCustom ? `${lang.label} (Custom)` : `${lang.label} (Default)`,
+      available: true,
+      hasCustomTranslation: hasCustom,
+    };
+  });
 
   // Other languages are only available if uploaded
   const otherLanguages: LanguageOption[] = SUPPORTED_LANGUAGES.filter(
-    (lang) => lang.code !== 'en'
+    (lang) => !BUILTIN_COMPLIANCE_LANGUAGES.has(lang.code)
   ).map((lang) => ({
     code: lang.code,
     label: lang.label,
@@ -77,7 +79,7 @@ function buildLanguageOptions(
     hasCustomTranslation: uploadedLanguages.has(lang.code),
   }));
 
-  return [englishOption, ...otherLanguages];
+  return [...builtinOptions, ...otherLanguages];
 }
 
 const AssessmentLanguageSelector: React.FC<Props> = ({
@@ -89,9 +91,12 @@ const AssessmentLanguageSelector: React.FC<Props> = ({
   onReset,
   onLanguageSelect,
 }) => {
-  const { t } = useTranslation('common');
+  const { t, i18n } = useTranslation('common');
+  const activeLocale = BUILTIN_COMPLIANCE_LANGUAGES.has(i18n.language)
+    ? i18n.language
+    : 'en';
   const { dataList, isListLoading, fetchDataItem } = useTeamData(teamSlug);
-  const [selectedLanguage, setSelectedLanguage] = useState('en');
+  const [selectedLanguage, setSelectedLanguage] = useState(activeLocale);
   const [isStarting, setIsStarting] = useState(false);
   const [isResetModalOpen, setIsResetModalOpen] = useState(false);
   const [isResetting, setIsResetting] = useState(false);
@@ -121,27 +126,53 @@ const AssessmentLanguageSelector: React.FC<Props> = ({
       (l) => l.code === selectedLanguage
     );
 
-    // Use default translations (null) if no custom translation uploaded
-    if (!langInfo?.hasCustomTranslation) {
+    // Fetch custom translations if uploaded
+    if (langInfo?.hasCustomTranslation) {
+      setIsStarting(true);
+      try {
+        const dataKey = buildTranslationDataKey(namespaceKey, selectedLanguage);
+        const data = await fetchDataItem(dataKey);
+        if (data?.payload) {
+          onLanguageSelect(selectedLanguage, JSON.parse(data.payload));
+          setIsStarting(false);
+          return;
+        }
+      } catch {
+        // Fall through to use default translations
+      }
       onLanguageSelect(selectedLanguage, null);
+      setIsStarting(false);
       return;
     }
 
-    // Fetch custom translations
-    setIsStarting(true);
-    try {
-      const dataKey = buildTranslationDataKey(namespaceKey, selectedLanguage);
-      const data = await fetchDataItem(dataKey);
-      if (data?.payload) {
-        onLanguageSelect(selectedLanguage, JSON.parse(data.payload));
-        setIsStarting(false);
-        return;
+    // If a built-in language differs from the active UI locale, fetch its built-in template
+    if (
+      BUILTIN_COMPLIANCE_LANGUAGES.has(selectedLanguage) &&
+      selectedLanguage !== activeLocale
+    ) {
+      setIsStarting(true);
+      try {
+        const resp = await fetch(
+          `/api/teams/${encodeURIComponent(teamSlug)}/compliance-translation-template?namespace=${encodeURIComponent(namespaceKey)}&locale=${encodeURIComponent(selectedLanguage)}`
+        );
+        if (resp.ok) {
+          const json = await resp.json();
+          if (json?.data) {
+            onLanguageSelect(selectedLanguage, json.data);
+            setIsStarting(false);
+            return;
+          }
+        }
+      } catch {
+        // Fall through to default active locale bundle
       }
-    } catch {
-      // Fall through to use default translations
+      onLanguageSelect(selectedLanguage, null);
+      setIsStarting(false);
+      return;
     }
+
+    // Use already-loaded next-i18next translations for the active locale
     onLanguageSelect(selectedLanguage, null);
-    setIsStarting(false);
   };
 
   const selectedLang = availableLanguages.find(

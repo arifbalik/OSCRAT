@@ -1,7 +1,10 @@
 import React, { useMemo } from 'react';
 import { useTranslation } from 'next-i18next';
 import { ComplianceArea, ComplianceState } from '@/types/compliance';
-import { ComplianceNamespace } from '@/lib/compliance/translations';
+import {
+  ComplianceNamespace,
+  TECH_DOC_CHECKLIST_NAMESPACE,
+} from '@/lib/compliance/translations';
 import {
   FaDownload,
   FaCheckCircle,
@@ -31,7 +34,11 @@ const ComplianceDashboard: React.FC<ComplianceDashboardProps> = ({
   onExportPDF,
   complianceNamespace,
 }) => {
-  const { t, ready } = useTranslation(['common', complianceNamespace]);
+  const { t, ready } = useTranslation([
+    'common',
+    complianceNamespace,
+    TECH_DOC_CHECKLIST_NAMESPACE,
+  ]);
 
   const requirementsStatus = useMemo(
     () =>

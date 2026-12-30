@@ -9,7 +9,10 @@ import {
 } from '@/types/assessmentRawData';
 import { OscratOrganizationRole } from '@oscrat/model';
 import { CONFORMITY_STATUS } from '@/constants/conformityStatuses';
-import type { ComplianceNamespace } from '@/lib/compliance/translations';
+import {
+  TECH_DOC_CHECKLIST_NAMESPACE,
+  type ComplianceNamespace,
+} from '@/lib/compliance/translations';
 import type { TFunction } from 'next-i18next';
 import checklistTranslations from '@/locales/en/compliance-tech-doc-checklist.json';
 
@@ -52,6 +55,13 @@ export const computeRequirementsStatus = (
 
       const translateKey = (key: string) => {
         if (area.areaType === 'checklist') {
+          const translated = t(key, {
+            ns: TECH_DOC_CHECKLIST_NAMESPACE,
+            defaultValue: '',
+          });
+          if (translated && translated !== key) {
+            return translated;
+          }
           return (checklistTranslations as Record<string, string>)[key] ?? key;
         }
         return t(key, { ns: complianceNamespace });

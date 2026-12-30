@@ -1,4 +1,5 @@
 import app from '@/lib/app';
+import LanguageSwitcher from '@/components/shared/LanguageSwitcher';
 import { useTranslation } from 'next-i18next';
 import Image from 'next/image';
 import React from 'react';
@@ -18,7 +19,10 @@ export default function AuthLayout({
 
   return (
     <>
-      <div className="flex min-h-full flex-1 flex-col justify-center px-6 py-20 lg:px-8">
+      <div className="relative flex min-h-full flex-1 flex-col justify-center px-6 py-20 lg:px-8">
+        <div className="absolute right-6 top-6">
+          <LanguageSwitcher compact />
+        </div>
         <div className="sm:mx-auto sm:w-full sm:max-w-lg">
           <Image
             src="/logo-oscrat.svg"

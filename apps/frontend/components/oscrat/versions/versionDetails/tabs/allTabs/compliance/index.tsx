@@ -21,6 +21,7 @@ import ConfirmationModal from '@/components/oscrat/versions/versionDetails/tabs/
 import {
   getComplianceNamespace,
   COMPLIANCE_NAMESPACES,
+  TECH_DOC_CHECKLIST_NAMESPACE,
 } from '@/lib/compliance/translations';
 import { buildPDFTranslations } from '@/lib/compliance/pdfTranslations';
 import { getRoleForTeam } from '@/lib/compliance/utils';
@@ -41,7 +42,11 @@ export default function Compliance() {
     ? getComplianceNamespace(getRoleForTeam(team.orgRoles[0]), 'version')
     : COMPLIANCE_NAMESPACES.VERSION_MANUFACTURER;
 
-  const { t, ready } = useTranslation(['common', complianceNamespace]);
+  const { t, ready } = useTranslation([
+    'common',
+    complianceNamespace,
+    TECH_DOC_CHECKLIST_NAMESPACE,
+  ]);
 
   const [isResetModalOpen, setResetModalOpen] = useState(false);
   const [isResetting, setIsResetting] = useState(false);
@@ -125,7 +130,8 @@ export default function Compliance() {
         `${project.name} (${versionData.version})`,
         pdfTranslations,
         (key: string) => t(key, { ns: complianceNamespace }),
-        false
+        false,
+        (key: string) => t(key, { ns: TECH_DOC_CHECKLIST_NAMESPACE })
       );
     } catch (error) {
       toast.error(

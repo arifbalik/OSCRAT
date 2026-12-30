@@ -23,3 +23,4 @@ export { default as ShortUuidButton } from './ShortUuidButton';
 export { default as FilterDropdown } from './FilterDropdown';
 export type { FilterOption } from './FilterDropdown';
 export { default as ClampableText } from './ClampableText';
+export { default as LanguageSwitcher } from './LanguageSwitcher';

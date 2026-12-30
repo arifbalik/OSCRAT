@@ -15,6 +15,7 @@ import { exportComplianceToPDF } from '@/components/compliance';
 import toast from 'react-hot-toast';
 import {
   getComplianceNamespace,
+  TECH_DOC_CHECKLIST_NAMESPACE,
   type ComplianceType,
 } from '@/lib/compliance/translations';
 import { buildPDFTranslations } from '@/lib/compliance/pdfTranslations';
@@ -110,7 +111,11 @@ const ComplianceForm: React.FC<ComplianceFormProps> = ({
 }) => {
   const complianceNamespace = getComplianceNamespace(teamRole, complianceType);
 
-  const { t, ready } = useTranslation(['common', complianceNamespace]);
+  const { t, ready } = useTranslation([
+    'common',
+    complianceNamespace,
+    TECH_DOC_CHECKLIST_NAMESPACE,
+  ]);
   const { data: session } = useSession();
   const router = useRouter();
 
@@ -236,7 +241,8 @@ const ComplianceForm: React.FC<ComplianceFormProps> = ({
           productName,
           pdfTranslations,
           (key: string) => t(key, { ns: complianceNamespace }),
-          true
+          true,
+          (key: string) => t(key, { ns: TECH_DOC_CHECKLIST_NAMESPACE })
         );
       } catch (error) {
         toast.error(
